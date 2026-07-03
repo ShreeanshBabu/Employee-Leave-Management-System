@@ -27,11 +27,10 @@ const leaveSchema = new mongoose.Schema(
 
 leaveSchema.index({employee: 1, status: 1, createdAt: -1});
 
-leaveSchema.pre("validate", function (next) {
+leaveSchema.pre("validate", function () {
     if (this.startDate && this.endDate && this.endDate < this.startDate) {
         return next(new Error("End date cannot be before start date"));
     }
-    next();
 });
 
 module.exports = mongoose.model("Leave", leaveSchema);

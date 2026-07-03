@@ -20,7 +20,7 @@ app.use(cookieParser());
 app.use(morgan("dev"));
 
 // Basic brute-force protection on auth endpoints
-const authLimiter = rateLimit({windowMS: 15*60*1000, max: 20});
+const authLimiter = rateLimit({windowMs: 15*60*1000, max: 20});
 app.use("/api/auth", authLimiter, authRoutes);
 
 app.use("/api/employee", employeeRoutes);

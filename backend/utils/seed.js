@@ -12,7 +12,7 @@ async function seed() {
     });
 
     await Employee.create({
-        name: "Ravi Employee", email: "employee@dema.com", password: "password@123",
+        name: "Ravi Employee", email: "employee@demo.com", password: "password@123",
         department: "Engineering", role: "employee", manager: manager._id,
     });
 

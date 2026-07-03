@@ -1,4 +1,4 @@
-function errorHandler(err, res, req, next) {
+function errorHandler(err, req, res, next) {
     console.error(err.stack);
     if (err.name === "CastError") return res.status(400).json({message: "Invalid ID format"});
     if (err.code === 11000) {
